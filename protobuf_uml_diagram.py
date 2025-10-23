@@ -209,8 +209,6 @@ class Diagram:
         if not self._file_format:
             raise ValueError("No file format!")
 
-        uml_template = _get_uml_template(self._proto_module)
-
         if logger.isEnabledFor(logging.DEBUG):
             logger.debug("UML template:")
             logger.debug(uml_template)
