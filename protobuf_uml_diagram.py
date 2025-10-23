@@ -206,8 +206,6 @@ class Diagram:
             raise ValueError("No Protobuf Python module!")
         if not self._rendered_filename:
             raise ValueError("No output location!")
-        if not self._file_format:
-            raise ValueError("No file format!")
 
         uml_template = _get_uml_template(self._proto_module)
 
