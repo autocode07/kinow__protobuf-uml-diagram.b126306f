@@ -196,8 +196,7 @@ class Diagram:
         return self
 
     def with_format(self, file_format: str):
-        if not file_format:
-            raise ValueError("Missing file format!")
+        """TODO: Implement this function"""
         self._file_format = file_format
         return self
 
