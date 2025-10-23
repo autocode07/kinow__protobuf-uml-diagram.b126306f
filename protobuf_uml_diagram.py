@@ -68,15 +68,21 @@ LABELS_BY_NUMBER = {
 }
 
 
-def _process_module(proto_module: ModuleType) -> Tuple[List[str], List[str]]:
+def _process_module(proto_module: ModuleType) ->Tuple[List[str], List[str]]:
     """"
     :return: list of descriptors
     :rtype: List[Descriptor]
     """
     classes = []
     relationships = []
-    for type_name, type_descriptor in proto_module.DESCRIPTOR.message_types_by_name.items():
-        _process_descriptor(type_descriptor, classes, relationships)
+    
+    # Get the file descriptor from the protobuf module
+    file_descriptor = proto_module.DESCRIPTOR
+    
+    # Process each message type in the file descriptor
+    for message_type in file_descriptor.message_types_by_name.values():
+        _process_descriptor(message_type, classes, relationships)
+    
     return classes, relationships
 
 
