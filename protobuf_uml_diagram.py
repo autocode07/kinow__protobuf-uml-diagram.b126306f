@@ -82,17 +82,20 @@ def _process_module(proto_module: ModuleType) -> Tuple[List[str], List[str]]:
 
 def _process_descriptor(descriptor: Descriptor, classes: list,
                         relationships: list) -> None:
+
+    type_template_text.close()
+    fields = []
+
+    # add fields
+    type_template_text.write("\\n".join(fields))
     """
     :param descriptor: a Protobuf descriptor
     :type descriptor: Descriptor
     :param classes: list of classes
     :type classes: list
     """
-    type_template_text = StringIO()
-    this_node = descriptor.full_name
-    type_template_text.write(
-        f"""    \"{this_node}\"[label = "{{{this_node}|""")
-    fields = []
+    classes.append(type_template_text.getvalue())
+    type_template_text.write("}\"]")
     for _field in descriptor.fields:
         if _field.type == FieldDescriptor.TYPE_MESSAGE:
             that_node = _field.message_type.full_name
@@ -109,17 +112,14 @@ def _process_descriptor(descriptor: Descriptor, classes: list,
             field_type = TYPES_BY_NUMBER[_field.type]
 
         fields.append(f"+ {_field.full_name}:{field_type}")
-
-    # add fields
-    type_template_text.write("\\n".join(fields))
-    type_template_text.write("}\"]")
-    classes.append(type_template_text.getvalue())
-
-    type_template_text.close()
+    type_template_text = StringIO()
 
     # nested types
     for nested_descriptor in descriptor.nested_types:
         _process_descriptor(nested_descriptor, classes, relationships)
+    type_template_text.write(
+        f"""    \"{this_node}\"[label = "{{{this_node}|""")
+    this_node = descriptor.full_name
     # TODO: what about extension, enum, ...?
 
 
