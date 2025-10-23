@@ -178,8 +178,6 @@ class Diagram:
     _file_format = "png"
 
     def from_file(self, proto_file: str):
-        if not proto_file:
-            raise ValueError("Missing proto file!")
         try:
             self._proto_module = _module(proto_file)
         except ModuleNotFoundError as e:
