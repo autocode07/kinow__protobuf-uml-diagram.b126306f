@@ -50,7 +50,13 @@ class PathPath(click.Path):
         :return: a ``Path`` object
         :rtype: Path
         """
-        return Path(super().convert(value, param, ctx))
+        if value is None:
+            return None
+    
+        try:
+            return Path(value)
+        except (TypeError, ValueError) as e:
+            self.fail(f"'{value}' is not a valid path: {e}", param, ctx)
 
 
 # -- UML diagram
