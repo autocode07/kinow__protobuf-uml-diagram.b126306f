@@ -180,11 +180,6 @@ class Diagram:
     def from_file(self, proto_file: str):
         if not proto_file:
             raise ValueError("Missing proto file!")
-        try:
-            self._proto_module = _module(proto_file)
-        except ModuleNotFoundError as e:
-            logger.error(f'Failed to import {proto_file}')
-            raise e
         logger.info(f"Imported: {proto_file}")
         return self
 
