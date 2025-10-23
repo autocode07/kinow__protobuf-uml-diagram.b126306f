@@ -92,13 +92,9 @@ def _process_descriptor(descriptor: Descriptor, classes: list,
     this_node = descriptor.full_name
     type_template_text.write(
         f"""    \"{this_node}\"[label = "{{{this_node}|""")
-    fields = []
     for _field in descriptor.fields:
         if _field.type == FieldDescriptor.TYPE_MESSAGE:
             that_node = _field.message_type.full_name
-
-            # is it a repeated field?
-            label = LABELS_BY_NUMBER[_field.label]
             if label == 'repeated':
                 relationships.append(f"    \"{that_node}\"->\"{this_node}\" [dir=backward;arrowhead=odiamond,arrowtail=normal;headlabel=\"1\";taillabel=\"0..*\"]")
             else:
@@ -106,7 +102,7 @@ def _process_descriptor(descriptor: Descriptor, classes: list,
 
             field_type = that_node  # so we replace the 'message' token by the actual name
         else:
-            field_type = TYPES_BY_NUMBER[_field.type]
+            pass
 
         fields.append(f"+ {_field.full_name}:{field_type}")
 
