@@ -37,7 +37,7 @@ setup_requires = [
 
 tests_require = [
     'codecov==2.1.*',
-    'coverage>=5.3,<5.6',
+    'coverage>=5.3,<7.11',
     'pytest-cov>=2.10,<2.13',
     'pytest>=6.1,<6.3',
     'pycodestyle>=2.6,<2.8'
